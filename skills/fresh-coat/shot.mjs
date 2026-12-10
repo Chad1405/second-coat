@@ -2,6 +2,7 @@
 // Chrome or Edge already installed. No dependencies.
 // usage: node shot.mjs <page.html> [outDir] [widths, default 390,768,1280]
 // Writes <outDir>/<width>-<n>.png, each covering up to 4 screens, top to bottom.
+// A width written as WxH (1200x630, for a link preview) shoots only the first screen at that exact size.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -37,13 +38,13 @@ f.src = ${JSON.stringify(basename(abs))}; f.style = 'display:block;border:0;widt
 f.onload = () => { f.contentDocument.documentElement.style.scrollBehavior = 'auto';
   f.contentWindow.scrollTo({ top: ${h} * (${from} + i), behavior: 'instant' }); }; document.body.append(f); }</script>`;
 
-for (const w of widthArg.split(',').map(Number)) {
-  const h = HEIGHT[w] || 800, tmp = join(dir, `_shot-${w}.html`);
+for (const size of widthArg.split(',')) {
+  const [w, fixed] = size.toLowerCase().split('x').map(Number), h = fixed || HEIGHT[w] || 800, tmp = join(dir, `_shot-${w}.html`);
   // Measure the page height first (one frame reports it through the title).
   writeFileSync(tmp, `<!doctype html><title>0</title><iframe src=${JSON.stringify(basename(abs))} style="width:${w}px;height:${h}px;border:0"
 onload="document.title=this.contentDocument.documentElement.scrollHeight"></iframe>`);
   let screens = 1;
-  try {
+  if (!fixed) try {
     const dom = execFileSync(browser, ['--headless', '--allow-file-access-from-files', '--virtual-time-budget=4000', '--dump-dom', pathToFileURL(tmp).href]).toString();
     screens = Math.max(1, Math.ceil(Number(dom.match(/<title>(\d+)<\/title>/)?.[1] || h) / h));
   } catch {}

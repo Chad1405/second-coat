@@ -117,7 +117,8 @@ The lesson from the table: **avoiding a list is not the same as deciding.** Ever
 | Shaders, particle fields, dark glowing pages on a bakery, clinic or law firm | Effects follow the business: tech, gaming and music can carry them; cafés, shops, services and places get photos and flat colour |
 | Every section fading up on scroll, identically | One considered motion moment, or none. Content visible by default |
 | The same hover lift and scale on every card | One hover signal per element type; none on non-interactive things |
-| Bounce or overshoot easing on UI state | Exponential ease-out, 150 to 300ms |
+| Bounce or overshoot easing on UI state, by reflex | The curve for how it moves (`tokens.md`, Motion). Springy, when chosen, overshoots on entrances and presses only |
+| Headlines that type themselves out, or split into letters that fly in | Headlines arrive whole. Letter-by-letter motion only when the headline is the signature idea, at motion 7 or more |
 | `transition: all`; animating `width`, `height`, `top`, `left` | Name the properties; animate `transform` and `opacity` |
 | Auto-rotating carousels with no pause | Pause on hover and focus; a visible pause control |
 | Content hidden until JavaScript reveals it | Visible by default; only hide under a `.js` class |

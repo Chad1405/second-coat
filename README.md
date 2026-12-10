@@ -24,7 +24,7 @@ Swapping one list of defaults for another just produces the next wave. These ski
 
 ```
 skills/
-  fresh-coat/SKILL.md      build from scratch: ask → direction → story → build → check
+  fresh-coat/SKILL.md      build from scratch: ask → direction → story → build → check → DESIGN.md
   second-coat/SKILL.md     audit / inspire / refresh / redesign an existing site
   primer/SKILL.md          logo: ask → options → three variations → test at 16px → files
   primer/outline.py        turns a wordmark into vector outlines from a font file

@@ -23,6 +23,8 @@ Shared references live in `../../references/`: `logo.md` for logo practice, plus
 ### 0. Read first
 Look for what already exists: `DESIGN.md`, brand colours and fonts, any old logo, the product itself. Anything the user owns is kept unless they say otherwise. If a logo exists and they want it changed, ask what must survive (colour, a shape, the letterforms people know).
 
+Then look at three to five marks from the category: the sites `DESIGN.md` names as references, the ones the user names, or the leaders. Note what they all share (an initial in a shape, one colour, one type style, the same symbol) so this mark doesn't blend in with them.
+
 ### 1. Ask
 In one message:
 1. **The name, exactly as it's written** (capitals, spacing, any characters in another script).
@@ -34,7 +36,7 @@ In one message:
 Skip only what the prompt already answers. Infer only when the user says **go ahead** or says nobody is available to answer, and then state your inferences in one line.
 
 ### 2. Options board
-Load `logo.md` and `color.md`. Show, don't describe: render a board (a visual widget, or `board.html` screenshotted with `../fresh-coat/shot.mjs`) with:
+Load `logo.md` and `color.md`. Show, don't describe: render a board (a visual widget, or `board.html` screenshotted with `<this skill>/../fresh-coat/shot.mjs`) with:
 - **Logo types**, each sketched with the real name: wordmark, lettermark, symbol with wordmark, emblem
 - **Three or four palettes** as swatches, starting from any colours they own
 - **Three letterform directions** set in real fonts, with a line on why each fits
@@ -47,11 +49,12 @@ Build three in `brand/variations/a.svg`, `b.svg`, `c.svg`, each a mark plus word
 Construction (`logo.md`): the mark on a 100 by 100 grid, whole-number coordinates, the fewest shapes that carry the idea, strokes no thinner than 6 units, counters open enough to survive 16px.
 
 ### 4. Look and test
-Put all three on one `brand/board.html`: each mark at 16, 32, 64 and 256px, the tab icon on a white tab, the lockup on the page's dark and light colours, and each in one flat colour. Screenshot it with `../fresh-coat/shot.mjs` and look:
+Put all three on one `brand/board.html`: each mark at 16, 32, 64 and 256px, the tab icon on a white tab, the app icon on a phone home screen among four or five other icons, the link-preview card (the built page's first screen, where there is one) in a 400px-wide chat bubble, the lockup on the page's dark and light colours and over a busy photo or the product's own screenshot, and each in one flat colour. Screenshot it with `<this skill>/../fresh-coat/shot.mjs` and look:
 - At 16px, can you still tell the three apart? Is anything muddy?
 - In one colour, does it still work?
 - On a white tab, do white or pale parts vanish? If so, the tab icon gets its own dark tile (`logo.md`, Colour).
 - On the light background, does a pale accent disappear? Deepen it and turn white parts to ink for a light version.
+- On the home screen, does it hold its own beside the other icons? Over the photo, can you still read it?
 - Cover the name: is the mark this company's, or anyone's?
 - Walk the Logos section of `ai-tells.md`.
 
@@ -60,9 +63,9 @@ Fix the three worst problems, look once more, then show the user the board and a
 ### 5. Finish
 1. **Outline the lettering** so no font is needed: `uv run --with fonttools python <this skill>/outline.py <font.ttf> "<Name>" brand/wordmark.svg`. It prints the path and width. Get the font file from where the user's project already loads it, or Google Fonts' repository (`github.com/google/fonts`, under `ofl/<family>/`).
 2. **Write the files** in `brand/`: `logo.svg` (the lockup), `logo-light.svg` (for light backgrounds), `mark.svg`, `mark-mono.svg` (one flat colour), `wordmark.svg`, and `favicon.svg` (the mark, or its reduced version, simplified for 16px, on its own tile if it has white or pale parts).
-3. **Export the raster sizes:** `node <this skill>/export.mjs brand/favicon.svg brand/logo.svg brand "<background colour>"` writes `favicon-32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` and `og-image.png` (1200 by 630).
+3. **Export the raster sizes:** `node <this skill>/export.mjs brand/favicon.svg brand/logo.svg brand "<background colour>"` writes `favicon-32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` and `og-image.png` (1200 by 630). Where the project's page is a plain HTML file, replace `og-image.png` with its first screen, which gives people a reason to tap where a logo alone doesn't: `node <this skill>/../fresh-coat/shot.mjs <page.html> brand 1200x630` writes `brand/1200-1.png`; look at it, then rename it to `og-image.png`. A dev server or framework build needs a browser tool for this; with none, keep the logo image.
 4. **Wire it in** where the project has a page: the head tags from `logo.md`.
-5. **Write the rules** into `DESIGN.md` under "Brand": clear space, minimum size, the colours, what never to do with it.
+5. **Write the rules** into `DESIGN.md` under "Brand": clear space, minimum size, the colours, the stroke weight and corner style (so icons and illustrations can match), and what never to do with it.
 
 ### 6. Hand back
 - The chosen variation and what it's built from, in one line
