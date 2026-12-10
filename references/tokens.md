@@ -33,8 +33,8 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
   --p-signal-700: oklch(45% 0.14 150);
 
   /* type: see typography.md */
-  --p-font-display: "Fraunces", Georgia, serif;
-  --p-font-body: "Source Sans 3", system-ui, sans-serif;
+  --p-font-display: "<display face>", serif;
+  --p-font-body: "<body face>", sans-serif;
 
   /* spacing: 4px base */
   --p-space-1: 0.25rem; --p-space-2: 0.5rem;  --p-space-3: 0.75rem;
@@ -53,6 +53,11 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
   --color-action: var(--p-signal-700);
   --color-action-ink: var(--p-ink-50);
   --color-focus: var(--p-signal-500);
+  /* status, only when the product has errors, a paywall or confirmations; hues kept away from the action colour (color.md §5) */
+  --color-danger: oklch(52% 0.19 25);
+  --color-danger-ink: var(--p-ink-50);
+  --color-success: oklch(50% 0.13 165);
+  --color-success-ink: var(--p-ink-50);
 
   --font-display: var(--p-font-display);
   --font-body: var(--p-font-body);
@@ -75,9 +80,10 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
   --radius-surface: 0.75rem;
   --shadow-raised: 0 1px 2px oklch(20% 0.02 80 / 0.06), 0 6px 18px oklch(20% 0.02 80 / 0.08);
 
+  /* motion: the curve and durations for how it moves, from the Motion table below */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 150ms;
-  --duration-base: 240ms;
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
 }
 
 /* dark mode: remap semantics only */
@@ -88,6 +94,8 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
     --color-text: oklch(92% 0.008 80);
     --color-text-muted: var(--p-ink-300);
     --color-border: oklch(34% 0.02 80);
+    --color-danger: oklch(72% 0.15 25); --color-danger-ink: var(--p-ink-900);
+    --color-success: oklch(72% 0.14 165); --color-success-ink: var(--p-ink-900);
   }
 }
 ```
@@ -107,6 +115,18 @@ p { max-width: var(--measure); text-wrap: pretty; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 ```
+
+## Motion
+
+How it moves (weighted, crisp or springy) decides the curve and the durations; the motion dial decides how much moves. The curve goes in `--ease-out` whichever it is, so components don't change.
+
+| How it moves | For | `--ease-out` | `--duration-base` | `--duration-fast` |
+|---|---|---|---|---|
+| Weighted | calm, premium, serious subjects | `cubic-bezier(0.16, 1, 0.3, 1)` | 300ms | 180ms |
+| Crisp | tools, data, dense apps | `cubic-bezier(0.2, 0, 0, 1)` | 180ms | 120ms |
+| Springy | playful products and games | `cubic-bezier(0.34, 1.56, 0.64, 1)` | 280ms | 160ms |
+
+Springy overshoots, so `--ease-out` goes on entrances and presses only. A springy build also declares `--ease-settle: cubic-bezier(0.2, 0, 0, 1);` in the token block and uses it for menus, form state and anything being read. Reduced motion turns all three off the same way.
 
 ## Using an existing system
 

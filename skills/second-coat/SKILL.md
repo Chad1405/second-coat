@@ -24,7 +24,7 @@ If the user didn't name one, run **audit**, then ask which to do next. Never jum
 ## 1. Look
 
 1. Find the target: source files (preferred), a running dev server, or a URL. A URL with no source can only be audited.
-2. Read the stack and the system: framework, CSS approach, tokens or variables, fonts, colours, components.
+2. Read the stack and the system: framework, CSS approach, tokens or variables, fonts, colours, components, and `DESIGN.md` if there is one (keep its Brand section and anything the user approved).
 3. If a browser is available, screenshot each key page at 390 and 1440 wide. Look at the screenshots before reading the code, so the code doesn't write the verdict.
 4. Note what the site is for: the audience and the one action.
 
@@ -121,3 +121,5 @@ Changed tokens, type, spacing, buttons, hero
 Yours   2 claims kept as found ("50,000+ teams", the Acme quote): please verify
 Next    <the one thing that would most improve it, often real photos or screenshots>
 ```
+
+After a refresh or redesign, if the project has a `DESIGN.md`, update it to match what changed, as fresh-coat §6 writes it, and keep its Brand section.

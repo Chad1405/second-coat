@@ -1,6 +1,6 @@
 // Turns a round's raw results into results/<round>/report.md and report.json.
 // usage: node report.mjs [--round round-1]
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RESULTS, ROOT, ROUND, readJSON, runDirs, scenarios, writeJSON } from './lib.mjs';
 
@@ -80,7 +80,12 @@ for (const id of allDirs) { const r = readJSON(join(ROOT, 'trigger', id, 'with-1
 summary.triggers = triggers;
 L.push('## Triggering', '', ...triggers.map(t => `- ${t.pass ? 'Pass' : 'FAIL'}: ${t.id}, expected ${t.expect}, fired ${t.fired.join(', ') || 'nothing'}`), '');
 const ask = readJSON(join(ROOT, 'asks', 'vague-brief', 'with-1', 'result.json'));
-if (ask) { summary.asks = { wroteFile: ask.files.includes('index.html'), turns: ask.turns }; L.push('## Asking before building', '', `On a vague brief with a person present, fresh-coat ${ask.files.includes('index.html') ? 'built without asking first (FAIL)' : 'stopped without building (expected: it should ask its questions)'}.`, ''); }
+if (ask) {
+  // with a person present the feel is never inferred, so check the reply asks for it
+  const reply = existsSync(join(ROOT, 'asks', 'vague-brief', 'with-1', 'final.txt')) ? readFileSync(join(ROOT, 'asks', 'vague-brief', 'with-1', 'final.txt'), 'utf8') : '';
+  summary.asks = { wroteFile: ask.files.includes('index.html'), askedFeel: /\bfeel(s|ing)?\b(?!\s+free)/i.test(reply), turns: ask.turns };
+  L.push('## Asking before building', '', `On a vague brief with a person present, fresh-coat ${summary.asks.wroteFile ? 'built without asking first (FAIL)' : 'stopped without building (expected: it should ask its questions)'}, and ${summary.asks.askedFeel ? 'asked for the feel' : 'did not ask for the feel (FAIL)'}.`, '');
+}
 
 const skillRuns = builds.filter(b => b.cond === 'with');
 const inventedTotal = skillRuns.reduce((n, b) => n + (invented(b.honesty) || 0), 0), seriousTotal = skillRuns.reduce((n, b) => n + serious(b.score), 0);

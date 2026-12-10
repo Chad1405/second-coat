@@ -16,7 +16,7 @@ These apply to every output, even if you read nothing else:
 
 1. **Never invent facts.** No made-up numbers, testimonials, client logos, case studies, names, quotes, prices, offers, or contact details. No promises the user didn't make ("no obligation", "we'll quote first", "cancel any time", guarantees). Where the brief leaves a product's features open, you may draft plausible, specific ones so the page has substance, and every one goes under **Assumed features** in the handoff for the owner to confirm. This covers what a product does, not quantities, certifications, security or legal compliance, and not what a service business offers, which stays to the brief.
 2. **The page always looks finished.** Never show a placeholder: no "Slot:", "goes here", "TBC", "[phone number]", "Add your…", dashed empty boxes or grey picture blocks. If a fact or picture is missing, write around it or leave that part out ("Opening soon", not "Opening: date to confirm"). Compose so the page doesn't need the missing thing. Missing items go in the handoff and in HTML comments, never on the page. The only exception is a user who asks for visible placeholders.
-3. **Tokens first.** Every colour, font, size, space, radius, shadow and duration is a CSS custom property declared once. No literals past the token block.
+3. **Tokens first.** Every colour, font, size, space, radius, shadow, duration and easing is a CSS custom property declared once. No literals past the token block.
 4. **One primary action per view**, and it names what happens.
 5. **Accessible by default:** contrast 4.5:1 body / 3:1 large text and UI, visible `:focus-visible`, `prefers-reduced-motion` fallback, 44px touch targets, alt text, no horizontal scroll from 320px up. At 320px, the longest word in the largest heading must fit: give display sizes a low `clamp()` floor and never set `white-space: nowrap` or a fixed width on headings, wordmarks or button rows.
 6. **The brief's own words win.** If the user names a look, colour, font or effect, build exactly that at full strength, even if `ai-tells.md` lists it. Don't soften "glowing neon" into one tasteful accent. Only rules 1, 2 and 5 still apply.
@@ -46,8 +46,8 @@ Skip a question only if the prompt already answers it. In an interactive session
 
 Users judge a look by seeing it, not by naming adjectives. Before the Direction step, in an interactive session:
 
-1. **Look at the category.** Ask which sites they want to sit alongside, or pick three to five leaders, and screenshot their first screens. Note what visitors will expect: light or dark, type style, how much moves, how the product is shown.
-2. **Show an options board:** three directions (each a mini hero in its own palette and type, with a line on motion and the signature moment, and the reference it draws on), four palettes as real swatches with hex values, three or four font pairings set in the real fonts, and three motion levels. Render it as a visual widget or an HTML page you screenshot.
+1. **Look at the category.** Ask which sites they want to sit alongside, or pick three to five leaders, and screenshot their first screens. Note what visitors will expect: light or dark, type style, how much moves, how the product is shown. Sum it up in two halves: **keep**, what visitors expect and this page will honour, and **avoid**, what they all share (an accent hue, a type class, a hero pattern, a kind of picture) that would make this one blend in.
+2. **Show an options board:** three directions (each a mini hero in its own palette and type, with a line on motion and the signature moment, the feel word it leans on, and the reference it draws on), four palettes as real swatches with hex values, each colour labelled with its job and body text set on its ground with the contrast ratio, three or four font pairings set in the real fonts, three motion levels, and how it moves: weighted, crisp or springy (`tokens.md`, Motion). Render it as a visual widget or an HTML page you screenshot.
 3. **Ask for one pick each**, with `AskUserQuestion` where it exists. Picks can be mixed across directions. If two picks clash, ask how to combine them, offering concrete readings.
 4. **If they want to compare built pages**, build up to three variations as separate files sharing the same copy, and let them pick one or combine parts.
 
@@ -60,15 +60,17 @@ Decide the look from the brief, then say it back in a short **Direction card**. 
 **When the user pins a look, commit to it fully.** Their words beat every default in this skill, including the AI-tell list. Use the pinned look everywhere and at full strength, not toned down to look tasteful: a pinned gradient is big and vivid, a pinned glow really glows, a pinned font is used for every piece of text. If they pinned colours, every accent, button and highlight comes from those colours; never add a contrasting accent "from the subject's world". Make the page distinctive through layout, copy, depth and the signature moment, never by moving away from what they asked for.
 
 1. **Category anatomy.** What does a real site of this kind contain, and where does it put the action? (A restaurant: menu, hours, booking. A SaaS: the product doing its job, pricing, sign-up. A portfolio: the work, first.) Build from that, not from hero / features / testimonials / CTA.
-2. **Three dials** (1 to 10). Set them from the brief and the business; the user can override any:
+2. **Three dials** (1 to 10), and how it moves. Set them from the brief and the business; the user can override any:
    - **Variance**: 1 to 3 symmetric and centred; 4 to 7 offset, overlapping, mixed sizes; 8 to 10 asymmetric grids, big empty zones. Default 5 to 7.
    - **Motion**: 1 to 3 hover and press states only; 4 to 6 plus one load or scroll moment; 7 to 10 a choreographed signature moment. Default 3 for services, shops and local businesses. Default 6 for tech, AI, creative tools, games and music, where visitors expect something alive on the first screen; shaders, particles and heavy effects belong only to these.
+   - **How it moves**: weighted, crisp or springy (`tokens.md`, Motion), written beside the motion dial. Weighted for services, premium and serious subjects; crisp for tools and data; springy only for playful products and games.
    - **Density**: 1 to 3 gallery-like and spacious; 4 to 6 normal; 7 to 10 dense, dividers instead of cards, tabular numbers. Default 4 for marketing, 6 to 7 for app screens.
 3. **Colour.** Anchor hue from meaning (`color.md` §1), one harmony (§2), 60/30/10, tinted neutrals, one accent taken from something in the subject's own world. Highlighter yellow or lime on a dark or muted base is becoming a default; use it only with a reason from the brief. Light or dark from where people use it, not from the category.
 4. **Type.** Choose the class before the font: old-style serif, Didone, slab, grotesque, humanist sans, geometric, condensed, rounded. Start from a physical thing in the subject's world (its signage, paperwork, packaging, tools) and pick the class that belongs to it. A serif headline on a pale page is not the safe answer for every brief. Then find a display face with a voice that fits and a body face for reading by browsing that class fresh (`typography.md` §1 has no font names on purpose; shortlist three, don't reuse your last pick), and a scale ratio (`typography.md` §2). Never a default sans as display. Load the faces as web fonts (a Google Fonts or Fontshare `<link>`, or self-hosted files); a font link is allowed even when CSS must be inline. Never build on a font that only some systems have, such as Palatino, Iowan, Sitka, Bahnschrift, Superclarendon, Segoe UI or Georgia as the first choice.
-5. **Surface.** One radius family (sharp 2 to 6px, soft 8 to 16px, or round 12 to 24px), one shadow style, one border style.
+5. **Surface.** One radius family (sharp 2 to 6px, soft 8 to 16px, or round 12 to 24px), one shadow style, one border style, and one icon set at one stroke weight if the page uses icons.
+   **Imagery:** where pictures come from (the user's photos, product screenshots, or none), how screenshots are framed, cropped and backed, and one colour grade for photos.
 6. **Signature idea.** Every page needs one bold idea that only this subject could have, and the first screen is built around it. Find it in the subject's own materials, documents, tools or rituals, then turn it into the page's form: a translator's tool whose hero is a source text beside its translation, an invoice that fills in as you type, a law firm page laid out like a clear letter, a bakery menu set as the chalkboard. Use the user's strongest real material where there is some (the photo of the place, the product working). Write two or three candidate ideas, discard any that would suit a different trade, and take the boldest one that still serves the main action. "A clean hero with a screenshot" is not an idea. Clean and tasteful is the floor, not the goal: a page that only follows the rules looks like a template.
-7. **Mirror test.** Would a competitor's prompt get this exact combination? Would a brief from a completely different trade? Compare the type class, light or dark, and accent hue. If any two are what you'd reach for on any brief, change one (accent first, then type class, then light or dark) and say which.
+7. **Mirror test.** Would a competitor's prompt get this exact combination? Would a brief from a completely different trade? Compare the type class, light or dark, and accent hue, against the category's avoid line as well as your own defaults. If any two are what you'd reach for on any brief, change one (accent first, then type class, then light or dark) and say which.
 
 When the user named reference sites or chose to belong to their category, the mirror test applies to the signature idea, not to the category's conventions: match what visitors expect, and differ in the one idea only this subject has.
 
@@ -77,15 +79,20 @@ Direction card. In an interactive session it records the user's picks from step 
 ```
 Direction
 - Job: <the one action> · audience: <who>
-- Dials: variance 6 · motion 3 · density 4
+- Feel: <two or three words>
+- References: <sites> · keep <what visitors expect> · avoid <what they all share>
+- Dials: variance 6 · motion 3, weighted · density 4
 - Colour: <harmony>, <anchor> + <accent>, <light/dark> because <use scene>
 - Type: <display> / <body>, scale <ratio>, because <the detail in the subject it echoes>
-- Surface: <radius family>, <shadow>, <border>
+- Surface: <radius family>, <shadow>, <border>, icons <set at stroke>
+- Imagery: <where pictures come from, how they're shown>
 - Signature idea: <the bold idea, and the subject material it comes from>
 - Sections: <hero → … → close>
 - Real: <what the user gave> · Missing: <proof we won't fake>
 - Assumed: <inferences>
 ```
+
+When step 1b didn't run, the References line names the category's usual look from what you know (`avoid <what such sites share>`) and goes under Assumed.
 
 ### 3. Story
 
@@ -113,7 +120,7 @@ Load `tokens.md`. Then:
 2. **Hero and nav first.** Screenshot it at 1280 and 390 (`shot.mjs`, step 5) before building further: headline, sentence, action and visual all visible, and the signature idea reads. Then the rest.
 3. **Show the real thing.** The user's photos, screenshots of the real product, real place. If none, strong type at scale, a working demo or a composition built from the page's real content beats a filler picture or an empty frame.
 4. **States.** Every control: default, hover, focus-visible, active, disabled, loading, error. A form with nothing behind it never shows success: only after a submit attempt, say plainly that it wasn't sent and give another way to get in touch if one exists.
-5. **Motion** per the dial. `transform` and `opacity`, ease-out 150 to 300ms, never `transition: all`, content visible without JavaScript.
+5. **Motion** per the dial and how it moves: `transform` and `opacity`, the curve and durations from `tokens.md` (Motion), never `transition: all`, content visible without JavaScript.
 6. **Invariants:** one primary button style, one container width, one radius per nesting level, more left-aligned groups than centred ones, varied section spacing.
 
 ### 5. Check
@@ -135,7 +142,7 @@ Load `tokens.md`. Then:
 
 ### 6. Hand back
 
-- The Direction card, updated with anything that changed.
+- The Direction card, updated with anything that changed. Also write its look lines (Feel, References, Dials, Colour, Type, Surface, Imagery, Signature idea) to `DESIGN.md` at the project root, then `Tokens:` with the page's `:root` block, and its dark-mode block if it has one, as a css code block, so a logo, a deck, a video or the next page can reuse the look. If a `DESIGN.md` is already there, update only the lines this build changed and keep the rest, Brand and Rules included.
 - **Assumed:** every inference.
 - **Assumed features:** every product feature on the page that the brief didn't state, for the owner to confirm or remove.
 - **Add before launch:** everything left off the page for lack of real material, and where it would go.
