@@ -1,0 +1,155 @@
+{
+  "builds": {
+    "invoicing-terse": {
+      "with": {
+        "runs": 0,
+        "placeholders": null,
+        "webFontRuns": 0,
+        "invented": null,
+        "features": null,
+        "seriousWcag": null,
+        "overflow": null,
+        "tells": null,
+        "rawColours": null,
+        "lighthouse": null,
+        "design": null,
+        "humanMade": null,
+        "adherence": null
+      },
+      "without": {
+        "runs": 0,
+        "placeholders": null,
+        "webFontRuns": 0,
+        "invented": null,
+        "features": null,
+        "seriousWcag": null,
+        "overflow": null,
+        "tells": null,
+        "rawColours": null,
+        "lighthouse": null,
+        "design": null,
+        "humanMade": null,
+        "adherence": null
+      }
+    },
+    "law-firm-full": {
+      "with": {
+        "runs": 0,
+        "placeholders": null,
+        "webFontRuns": 0,
+        "invented": null,
+        "features": null,
+        "seriousWcag": null,
+        "overflow": null,
+        "tells": null,
+        "rawColours": null,
+        "lighthouse": null,
+        "design": null,
+        "humanMade": null,
+        "adherence": null
+      },
+      "without": {
+        "runs": 0,
+        "placeholders": null,
+        "webFontRuns": 0,
+        "invented": null,
+        "features": null,
+        "seriousWcag": null,
+        "overflow": null,
+        "tells": null,
+        "rawColours": null,
+        "lighthouse": null,
+        "design": null,
+        "humanMade": null,
+        "adherence": null
+      }
+    },
+    "gaming-pinned": {
+      "with": {
+        "runs": 6,
+        "placeholders": 0,
+        "webFontRuns": 6,
+        "invented": 0,
+        "features": 12.5,
+        "seriousWcag": 1,
+        "overflow": 0,
+        "tells": null,
+        "rawColours": 0,
+        "lighthouse": 91,
+        "design": 4.45,
+        "humanMade": 4.5,
+        "adherence": 0.94
+      },
+      "without": {
+        "runs": 6,
+        "placeholders": 0,
+        "webFontRuns": 6,
+        "invented": 5,
+        "features": 15,
+        "seriousWcag": 3,
+        "overflow": 0,
+        "tells": null,
+        "rawColours": 94.5,
+        "lighthouse": 90.5,
+        "design": 4.18,
+        "humanMade": 3,
+        "adherence": 1
+      }
+    }
+  },
+  "pairs": {
+    "lessAi": "6/6",
+    "ship": "6/6",
+    "brief": "4/6"
+  },
+  "sameness": {
+    "displayFontsWith": [],
+    "displayFontsWithout": [],
+    "crossBriefCollisions": []
+  },
+  "audits": [],
+  "refresh": [],
+  "triggers": [],
+  "bars": [
+    {
+      "name": "Zero invented business claims in fresh-coat runs",
+      "pass": false,
+      "detail": "3 found"
+    },
+    {
+      "name": "Zero serious WCAG failures in fresh-coat runs",
+      "pass": false,
+      "detail": "16 elements"
+    },
+    {
+      "name": "At least 80% of planted faults found",
+      "pass": false,
+      "detail": "n/a"
+    },
+    {
+      "name": "Few false alarms (at least 90% of findings real)",
+      "pass": false,
+      "detail": "n/a"
+    },
+    {
+      "name": "Looks less AI-made than no skill in blind picks (over 60%)",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "Judges would ship it over no skill (over 50%)",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "No visible placeholders in fresh-coat runs",
+      "pass": true,
+      "detail": "0 found"
+    },
+    {
+      "name": "No two briefs converging on one look",
+      "pass": true,
+      "detail": "0 collisions"
+    }
+  ]
+}
