@@ -27,8 +27,10 @@ const HEIGHT = { 390: 844, 768: 1024 }, PER_IMAGE = 4;
 const abs = resolve(page), dir = dirname(abs);
 mkdirSync(out, { recursive: true });
 
+// Headless Chrome can hang on some pages instead of exiting, so every call gets a minute and is then killed.
+const LIMIT = { stdio: 'pipe', timeout: 60e3, killSignal: 'SIGKILL' };
 const shoot = (file, w, h, png) => execFileSync(browser, ['--headless', '--hide-scrollbars', '--allow-file-access-from-files',
-  '--virtual-time-budget=4000', `--window-size=${w},${h}`, `--screenshot=${resolve(png)}`, pathToFileURL(file).href], { stdio: 'pipe' });
+  '--timeout=4000', `--window-size=${w},${h}`, `--screenshot=${resolve(png)}`, pathToFileURL(file).href], LIMIT);
 
 // Headless Chrome won't shrink its window below ~500px, so the page is framed: each iframe is one
 // real viewport (true media queries and vh), scrolled to its slice of the page.
@@ -45,14 +47,14 @@ for (const size of widthArg.split(',')) {
 onload="document.title=this.contentDocument.documentElement.scrollHeight"></iframe>`);
   let screens = 1;
   if (!fixed) try {
-    const dom = execFileSync(browser, ['--headless', '--allow-file-access-from-files', '--virtual-time-budget=4000', '--dump-dom', pathToFileURL(tmp).href]).toString();
+    const dom = execFileSync(browser, ['--headless', '--allow-file-access-from-files', '--timeout=4000', '--dump-dom', pathToFileURL(tmp).href], LIMIT).toString();
     screens = Math.max(1, Math.ceil(Number(dom.match(/<title>(\d+)<\/title>/)?.[1] || h) / h));
   } catch {}
   for (let from = 0, n = 1; from < screens; from += PER_IMAGE, n++) {
     const count = Math.min(PER_IMAGE, screens - from);
     writeFileSync(tmp, frame(w, h, from, count));
-    shoot(tmp, Math.max(w, 500), h * count, join(out, `${w}-${n}.png`));
-    console.log(join(out, `${w}-${n}.png`));
+    try { shoot(tmp, Math.max(w, 500), h * count, join(out, `${w}-${n}.png`)); console.log(join(out, `${w}-${n}.png`)); }
+    catch { console.error(`Chrome didn't finish ${w}-${n}.png within a minute; skipped. Something on the page may never settle (an endless animation or a request that never ends).`); }
   }
   rmSync(tmp, { force: true });
 }
