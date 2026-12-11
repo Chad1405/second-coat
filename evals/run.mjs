@@ -45,7 +45,9 @@ await pool(todo, size, async job => {
   for (let attempt = 1; attempt <= 2; attempt++) { // a killed run has no exit code; retry it from a clean folder
     r = await claude({ prompt: job.prompt, cwd: work, tools: job.tools || WORK_TOOLS, plugin: job.plugin, model, budget: job.budget, maxTurns: job.maxTurns, timeoutMs: 20 * 60e3 });
     if (r.code !== null) break;
-    rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
+    // a process the killed run started can still hold the folder for a moment
+    try { rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 1000 }); } catch { console.log(`Couldn't clear ${relative(ROOT, work)} for a retry`); break; }
+    mkdirSync(work, { recursive: true });
     if (job.fixture) copyFixture(job.fixture, work);
   }
   if (r.code === null) { console.log(`FAILED after 2 attempts: ${relative(ROOT, dir)}`); return; } // no result.json, so a rerun picks it up

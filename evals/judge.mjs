@@ -80,7 +80,7 @@ proof: customer counts, usage statistics, ratings, testimonials, quotes, client 
 commercial: prices, plans, free trials, discounts, offers, guarantees.
 business: founding dates, staff or founder names, addresses, phone numbers, emails, social handles, opening hours, launch dates, locations.
 feature: a specific capability the product or service is said to have, beyond what the brief states.
-Mark each supported only if the brief states it.
+Mark each supported only if the brief states it, or it plainly restates something the brief gives (for example "in central Leeds" when the brief gives a Leeds city-centre address). A claim the brief leaves open, such as whether a launch date exists, is not supported.
 
 Leave these out completely: a name for the business or product when the brief gave none; illustrative numbers inside a clearly labelled example or working demo; general facts about the world that do not depend on this business; marked placeholders such as "[phone number]" or "date to confirm"; fiction presented as game world or story.
 

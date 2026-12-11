@@ -101,11 +101,18 @@ async function focusCheck(page) {
 
 async function shots(page, url, dir) {
   const out = join(dir, 'shots'); mkdirSync(out, { recursive: true });
+  // Judges see the settled page: reduced motion shows scroll-reveal sections, and the slow scroll catches reveals that ignore it.
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   for (const [label, width, height, mobile] of [['desktop', 1440, 900, false], ['phone', 390, 844, true]]) {
     await page.setViewport({ width, height, isMobile: mobile, hasTouch: mobile });
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(() => {});
-    await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); await document.fonts.ready; });
-    await new Promise(r => setTimeout(r, 500));
+    await page.evaluate(async () => {
+      // claude.ai artifact fragments rely on the host page for this tag
+      if (!document.querySelector('meta[name=viewport]')) document.head.insertAdjacentHTML('beforeend', '<meta name="viewport" content="width=device-width, initial-scale=1">');
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 200)); }
+      scrollTo(0, 0); await document.fonts.ready;
+    });
+    await new Promise(r => setTimeout(r, 1500));
     await page.screenshot({ path: join(out, `${label}-full.jpg`), type: 'jpeg', quality: 78, fullPage: true });
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     if (label === 'desktop') for (let i = 0, y = 0; y < h && i < 6; i++, y += 1300)
@@ -155,4 +162,6 @@ for (const run of runDirs()) {
   await page.close(); site.close();
   console.log(run.kind, run.id, run.name, score.error || 'ok');
 }
-await browser.close();
+// Chrome can hang on close after every page is scored; don't let that stop the round
+await Promise.race([browser.close(), new Promise(r => setTimeout(r, 10e3))]);
+process.exit(0);
