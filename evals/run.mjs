@@ -43,7 +43,7 @@ await pool(todo, size, async job => {
   const before = job.fixture ? hashes(work) : null;
   let r;
   for (let attempt = 1; attempt <= 2; attempt++) { // a killed run has no exit code; retry it from a clean folder
-    r = await claude({ prompt: job.prompt, cwd: work, tools: job.tools || WORK_TOOLS, plugin: job.plugin, model, budget: job.budget, maxTurns: job.maxTurns, timeoutMs: 20 * 60e3 });
+    r = await claude({ prompt: job.prompt, cwd: work, tools: job.tools || WORK_TOOLS, plugin: job.plugin, model, budget: job.budget, maxTurns: job.maxTurns, timeoutMs: 30 * 60e3 });
     if (r.code !== null) break;
     // a process the killed run started can still hold the folder for a moment
     try { rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 1000 }); } catch { console.log(`Couldn't clear ${relative(ROOT, work)} for a retry`); break; }

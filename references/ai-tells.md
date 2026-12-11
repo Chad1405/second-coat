@@ -60,7 +60,7 @@ The lesson from the table: **avoiding a list is not the same as deciding.** Ever
 | Three equal columns of icon-in-a-rounded-tile + heading + two lines | Vary sizes and spans; inline icons; a list or a table; or one large example instead of three small claims |
 | Bento grid of identical rounded cards as the whole page | A bento only when content genuinely varies in weight; otherwise a different structure |
 | Card inside a card | One containment layer |
-| Every section separated the same way with the same gap | Vary rhythm: some sections tight, some open; change surface in a few places, not every time |
+| Every section separated the same way with the same gap | Vary rhythm: some sections tight, some open; change surface in a few places, not every time. On dark or atmospheric looks, fade a surface change in from the page ground and back out, with no hard edge or border, so the page reads as one continuous world |
 | Everything centred | Left-align most text blocks. Centre at most one group per screen |
 | Hero sized `100vh` with a big empty band under the text | Hero fits headline, one sentence, action and visual at 1280×800, using `svh`/`dvh` |
 | The "AI nav": wordmark left, links middle, button right, hairline under | Fine if chosen; decide it on purpose, or vary (wordmark centred, nav in a side rail, single action) |

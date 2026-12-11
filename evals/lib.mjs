@@ -39,7 +39,8 @@ export function claude({ prompt, cwd, tools, plugin, model, budget = 12, maxTurn
   return new Promise(done => {
     const child = spawn(claudeBin(), args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '', err = '';
-    const timer = setTimeout(() => child.kill(), timeoutMs);
+    // kill the whole tree: a screenshot script the run started would otherwise keep its folder locked
+    const timer = setTimeout(() => process.platform === 'win32' ? spawn('taskkill', ['/pid', String(child.pid), '/T', '/F']) : child.kill(), timeoutMs);
     child.stdout.on('data', d => { out += d; });
     child.stderr.on('data', d => { err += d; });
     child.stdin.end(prompt);
