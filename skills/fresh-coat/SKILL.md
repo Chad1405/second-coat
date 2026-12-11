@@ -47,7 +47,7 @@ Skip a question only if the prompt already answers it. In an interactive session
 Users judge a look by seeing it, not by naming adjectives. Before the Direction step, in an interactive session:
 
 1. **Look at the category.** Ask which sites they want to sit alongside, or pick three to five leaders, and screenshot their first screens. Note what visitors will expect: light or dark, type style, how much moves, how the product is shown. Sum it up in two halves: **keep**, what visitors expect and this page will honour, and **avoid**, what they all share (an accent hue, a type class, a hero pattern, a kind of picture) that would make this one blend in.
-2. **Show an options board:** three directions (each a mini hero in its own palette and type, with a line on motion and the signature moment, the feel word it leans on, and the reference it draws on), four palettes as real swatches with hex values, each colour labelled with its job and body text set on its ground with the contrast ratio, three or four font pairings set in the real fonts, three motion levels, and how it moves: weighted, crisp or springy (`tokens.md`, Motion). Render it as a visual widget or an HTML page you screenshot.
+2. **Show an options board:** three directions (each a mini hero in its own palette and type, with a line on motion and the signature moment, the feel word it leans on, and the reference it draws on), four palettes as real swatches with hex values, each colour labelled with its job and body text set on its ground with the contrast ratio, three or four font pairings set in the real fonts, three motion levels as values on the motion dial (calm 4: hover and one moment; lab 7: an animated hero that tells the story, scroll reveals, moving product media; showpiece 9: WebGL or scroll-pinned sequences), and how it moves: weighted, crisp or springy (`tokens.md`, Motion). Render it as a visual widget or an HTML page you screenshot.
 3. **Ask for one pick each**, with `AskUserQuestion` where it exists. Picks can be mixed across directions. If two picks clash, ask how to combine them, offering concrete readings.
 4. **If they want to compare built pages**, build up to three variations as separate files sharing the same copy, and let them pick one or combine parts.
 
@@ -81,12 +81,14 @@ Direction
 - Job: <the one action> · audience: <who>
 - Feel: <two or three words>
 - References: <sites> · keep <what visitors expect> · avoid <what they all share>
-- Dials: variance 6 · motion 3, weighted · density 4
 - Colour: <harmony>, <anchor> + <accent>, <light/dark> because <use scene>
 - Type: <display> / <body>, scale <ratio>, because <the detail in the subject it echoes>
-- Surface: <radius family>, <shadow>, <border>, icons <set at stroke>
+- Layout: variance 6 · density 4
+- Surface: <radius family>, <shadow>, <border>
+- Icons: <set at stroke>, or none
 - Imagery: <where pictures come from, how they're shown>
-- Signature idea: <the bold idea, and the subject material it comes from>
+- Motion: 3, weighted · <what moves>
+- Signature: <the bold idea, and the subject material it comes from>
 - Sections: <hero → … → close>
 - Real: <what the user gave> · Missing: <proof we won't fake>
 - Assumed: <inferences>
@@ -142,7 +144,7 @@ Load `tokens.md`. Then:
 
 ### 6. Hand back
 
-- The Direction card, updated with anything that changed. Also write its look lines (Feel, References, Dials, Colour, Type, Surface, Imagery, Signature idea) to `DESIGN.md` at the project root, then `Tokens:` with the page's `:root` block, and its dark-mode block if it has one, as a css code block, so a logo, a deck, a video or the next page can reuse the look. If a `DESIGN.md` is already there, update only the lines this build changed and keep the rest, Brand and Rules included.
+- The Direction card, updated with anything that changed. Also write its look lines (Feel, References, Colour, Type, Layout, Surface, Icons, Imagery, Motion, Signature) to `DESIGN.md` in the folder you built the page in (the project root, unless you were asked to build into a subfolder such as `prototype/a`), then `Tokens:` with the page's `:root` block, and its dark-mode block if it has one, as a css code block, so a logo, a deck, a video or the next page can reuse the look. Write each as a plain `Feel: …` line, without the card's dash. If a `DESIGN.md` is already there, update only the lines this build changed and keep the rest, Brand and Rules included; replace any older Direction, Dials or Signature idea line with these look lines.
 - **Assumed:** every inference.
 - **Assumed features:** every product feature on the page that the brief didn't state, for the owner to confirm or remove.
 - **Add before launch:** everything left off the page for lack of real material, and where it would go.
