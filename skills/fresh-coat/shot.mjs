@@ -3,11 +3,12 @@
 // usage: node shot.mjs <page.html> [outDir] [widths, default 390,768,1280]
 // Writes <outDir>/<width>-<n>.png, each covering up to 4 screens, top to bottom.
 // A width written as WxH (1200x630, for a link preview) shoots only the first screen at that exact size.
+// At each full width it also runs axe-core's WCAG A and AA checks and prints every failure found.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const [page, out = 'shots', widthArg = '390,768,1280'] = process.argv.slice(2);
 if (!page || !existsSync(page)) { console.error('usage: node shot.mjs <page.html> [outDir] [widths]'); process.exit(1); }
@@ -25,6 +26,7 @@ const browser = [
 if (!browser) { console.error('No Chrome or Edge found. Set CHROME_PATH.'); process.exit(1); }
 
 const HEIGHT = { 390: 844, 768: 1024 }, PER_IMAGE = 4;
+const axePath = join(dirname(fileURLToPath(import.meta.url)), 'axe.min.js'), axe = existsSync(axePath) ? readFileSync(axePath, 'utf8') : null;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const within = (ms, p) => Promise.race([p, sleep(ms).then(() => { throw new Error('timeout'); })]);
 mkdirSync(out, { recursive: true });
@@ -76,6 +78,21 @@ for (const size of widthArg.split(',')) {
         const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !fixed, clip: { x: 0, y, width: w, height, scale: 1 } });
         writeFileSync(file, Buffer.from(data, 'base64')); console.log(file);
       } catch { console.error(`Chrome didn't capture ${w}-${n}.png within 30 seconds; skipped.`); }
+    }
+    if (axe && !fixed) {
+      await send('Runtime.evaluate', { expression: axe });
+      const { result: r } = await send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] })
+        .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map(n => ({ at: n.target.join(' '), why: [...n.any, ...n.all, ...n.none][0]?.message || n.failureSummary })) })))` });
+      const found = r.value || [];
+      if (!found.length) console.log(`No WCAG failures at ${w}px.`);
+      else {
+        console.log(`WCAG failures at ${w}px (axe). Fix every one:`);
+        for (const v of found) {
+          console.log(`  ${v.id} (${v.impact}): ${v.help}`);
+          for (const n of v.nodes.slice(0, 5)) console.log(`    ${n.at}: ${n.why}`);
+          if (v.nodes.length > 5) console.log(`    and ${v.nodes.length - 5} more`);
+        }
+      }
     }
   } catch (e) { console.error(`Couldn't load the page at ${w}px wide (${e.message}); skipped that width.`); }
 }
