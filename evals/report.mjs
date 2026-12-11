@@ -22,8 +22,9 @@ const dirs = runDirs();
 const load = r => ({ ...r, result: readJSON(join(r.dir, 'result.json')), score: readJSON(join(r.dir, 'score.json')), design: readJSON(join(r.dir, 'design.json')), honesty: readJSON(join(r.dir, 'honesty.json')), grade: readJSON(join(r.dir, 'audit-grade.json')) });
 const builds = dirs.filter(r => r.kind === 'build').map(load);
 const by = (id, cond) => builds.filter(b => b.id === id && b.cond === cond && b.score && !b.score.error);
-const baselineSkills = builds.filter(b => b.cond === 'without').flatMap(b => b.result?.skillCalls || []);
-const L = [`# Second Coat eval: ${ROUND}`, '', `Builds run with \`claude -p\` in isolated folders with no user skills, hooks or MCP servers. "With" runs also load this plugin. Claude Code's built-in skills stay available to both conditions; "without" runs called: ${[...new Set(baselineSkills)].join(', ') || 'none'}. Agents had no network or browser tool. From round 7 they can run node, which fresh-coat uses for its screenshot self-check; the reused round 3 "without" builds had no shell. Numbers are medians across runs unless stated.`, ''];
+const baselines = builds.filter(b => b.cond === 'without');
+const baselineSkills = [...new Set(baselines.flatMap(b => b.result?.skillCalls || []))].map(s => `${s} (${baselines.filter(b => b.result?.skillCalls?.includes(s)).length} of ${baselines.length} runs)`);
+const L = [`# Second Coat eval: ${ROUND}`, '', `Builds run with \`claude -p\` in isolated folders with no user skills, hooks or MCP servers. "With" runs also load this plugin. Claude Code's built-in skills stay available to both conditions; "without" runs called: ${baselineSkills.join(', ') || 'none'}. Agents had no network or browser tool. From round 7 they can run node, which fresh-coat uses for its screenshot self-check; the reused round 3 "without" builds had no shell. Numbers are medians across runs unless stated.`, ''];
 const summary = { builds: {} };
 
 L.push('## fresh-coat vs no skill', '', '| Scenario | Condition | Runs | Visible placeholders | Web-font runs | Invented business claims | Invented features | Serious WCAG nodes | Overflow widths | Kinds of AI tell* | Raw colours | Lighthouse perf | Design (1-5) | Human-made (1-5) | Brief met |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');

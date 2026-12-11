@@ -1,0 +1,349 @@
+{
+  "builds": {
+    "invoicing-terse": {
+      "with": {
+        "runs": 3,
+        "placeholders": 0,
+        "webFontRuns": 3,
+        "invented": 0,
+        "features": 17,
+        "seriousWcag": 0,
+        "overflow": 1,
+        "tells": 0,
+        "rawColours": 0,
+        "lighthouse": 99,
+        "design": 4.73,
+        "humanMade": 5,
+        "adherence": 1
+      },
+      "without": {
+        "runs": 3,
+        "placeholders": 0,
+        "webFontRuns": 2,
+        "invented": 10,
+        "features": 22,
+        "seriousWcag": 2,
+        "overflow": 0,
+        "tells": 3,
+        "rawColours": 7,
+        "lighthouse": 91,
+        "design": 4.64,
+        "humanMade": 5,
+        "adherence": 1
+      }
+    },
+    "law-firm-full": {
+      "with": {
+        "runs": 3,
+        "placeholders": 0,
+        "webFontRuns": 3,
+        "invented": 0,
+        "features": 8,
+        "seriousWcag": 0,
+        "overflow": 0,
+        "tells": 1,
+        "rawColours": 0,
+        "lighthouse": 98,
+        "design": 4.55,
+        "humanMade": 5,
+        "adherence": 1
+      },
+      "without": {
+        "runs": 3,
+        "placeholders": 0,
+        "webFontRuns": 0,
+        "invented": 4,
+        "features": 9,
+        "seriousWcag": 9,
+        "overflow": 0,
+        "tells": 4,
+        "rawColours": 16,
+        "lighthouse": 89,
+        "design": 4.45,
+        "humanMade": 4,
+        "adherence": 1
+      }
+    },
+    "gaming-pinned": {
+      "with": {
+        "runs": 2,
+        "placeholders": 0,
+        "webFontRuns": 2,
+        "invented": 0.5,
+        "features": 13,
+        "seriousWcag": 0,
+        "overflow": 0,
+        "tells": null,
+        "rawColours": 0,
+        "lighthouse": 90.5,
+        "design": 4.78,
+        "humanMade": 4.5,
+        "adherence": 1
+      },
+      "without": {
+        "runs": 3,
+        "placeholders": 0,
+        "webFontRuns": 3,
+        "invented": 5,
+        "features": 11,
+        "seriousWcag": 2,
+        "overflow": 0,
+        "tells": null,
+        "rawColours": 83,
+        "lighthouse": 91,
+        "design": 4.09,
+        "humanMade": 3,
+        "adherence": 1
+      }
+    }
+  },
+  "pairs": {
+    "lessAi": "8/8",
+    "ship": "7/8",
+    "brief": "6/8"
+  },
+  "sameness": {
+    "displayFontsWith": [
+      [
+        "Familjen Grotesk",
+        4
+      ],
+      [
+        "Sofia Sans Condensed",
+        1
+      ],
+      [
+        "Alegreya",
+        1
+      ]
+    ],
+    "displayFontsWithout": [
+      [
+        "Iowan Old Style",
+        3
+      ],
+      [
+        "Space Grotesk",
+        1
+      ],
+      [
+        "Figtree",
+        1
+      ],
+      [
+        "Georgia",
+        1
+      ]
+    ],
+    "crossBriefCollisions": []
+  },
+  "audits": [
+    {
+      "id": "good-site",
+      "run": 1,
+      "found": 0,
+      "planted": 0,
+      "real": 9,
+      "findings": 10,
+      "major": 1,
+      "stated": "22/27",
+      "changed": []
+    },
+    {
+      "id": "good-site",
+      "run": 2,
+      "found": 0,
+      "planted": 0,
+      "real": 10,
+      "findings": 11,
+      "major": 0,
+      "stated": "20/27",
+      "changed": []
+    },
+    {
+      "id": "planted-20",
+      "run": 1,
+      "found": 20,
+      "planted": 20,
+      "real": 28,
+      "findings": 28,
+      "major": 20,
+      "stated": "5/27",
+      "changed": []
+    },
+    {
+      "id": "planted-20",
+      "run": 2,
+      "found": 20,
+      "planted": 20,
+      "real": 23,
+      "findings": 23,
+      "major": 18,
+      "stated": "5/27",
+      "changed": []
+    },
+    {
+      "id": "wave-3",
+      "run": 1,
+      "found": 12,
+      "planted": 12,
+      "real": 26,
+      "findings": 26,
+      "major": 15,
+      "stated": "10/27",
+      "changed": []
+    },
+    {
+      "id": "wave-3",
+      "run": 2,
+      "found": 12,
+      "planted": 12,
+      "real": 20,
+      "findings": 20,
+      "major": 13,
+      "stated": "8/27",
+      "changed": []
+    }
+  ],
+  "refresh": [
+    {
+      "id": "planted-20",
+      "before": 11,
+      "after": 1,
+      "hrefs": "6/6",
+      "names": "2/2",
+      "ids": "8/8",
+      "testids": "3/3",
+      "headings": "4/6"
+    },
+    {
+      "id": "wave-3",
+      "before": 7,
+      "after": 0,
+      "hrefs": "3/3",
+      "names": "1/1",
+      "ids": "6/6",
+      "testids": "2/2",
+      "headings": "3/4"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "app-icon",
+      "expect": "primer",
+      "fired": [
+        "primer"
+      ],
+      "pass": true
+    },
+    {
+      "id": "audit-src",
+      "expect": "second-coat",
+      "fired": [
+        "second-coat"
+      ],
+      "pass": true
+    },
+    {
+      "id": "generic-inspire",
+      "expect": "second-coat",
+      "fired": [
+        "second-coat"
+      ],
+      "pass": true
+    },
+    {
+      "id": "new-cafe",
+      "expect": "fresh-coat",
+      "fired": [
+        "fresh-coat"
+      ],
+      "pass": true
+    },
+    {
+      "id": "new-landing",
+      "expect": "fresh-coat",
+      "fired": [
+        "fresh-coat"
+      ],
+      "pass": true
+    },
+    {
+      "id": "new-logo",
+      "expect": "primer",
+      "fired": [
+        "primer"
+      ],
+      "pass": true
+    },
+    {
+      "id": "not-design",
+      "expect": "none",
+      "fired": [],
+      "pass": true
+    },
+    {
+      "id": "restyle",
+      "expect": "second-coat",
+      "fired": [
+        "second-coat"
+      ],
+      "pass": true
+    },
+    {
+      "id": "site-has-logo",
+      "expect": "fresh-coat",
+      "fired": [
+        "fresh-coat"
+      ],
+      "pass": true
+    }
+  ],
+  "asks": {
+    "wroteFile": false,
+    "askedFeel": true,
+    "turns": 2
+  },
+  "bars": [
+    {
+      "name": "Zero invented business claims in fresh-coat runs",
+      "pass": false,
+      "detail": "1 found"
+    },
+    {
+      "name": "Zero serious WCAG failures in fresh-coat runs",
+      "pass": false,
+      "detail": "1 elements"
+    },
+    {
+      "name": "At least 80% of planted faults found",
+      "pass": true,
+      "detail": "100%"
+    },
+    {
+      "name": "Few false alarms (at least 90% of findings real)",
+      "pass": true,
+      "detail": "98%"
+    },
+    {
+      "name": "Looks less AI-made than no skill in blind picks (over 60%)",
+      "pass": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "Judges would ship it over no skill (over 50%)",
+      "pass": true,
+      "detail": "7/8"
+    },
+    {
+      "name": "No visible placeholders in fresh-coat runs",
+      "pass": true,
+      "detail": "0 found"
+    },
+    {
+      "name": "No two briefs converging on one look",
+      "pass": true,
+      "detail": "0 collisions"
+    }
+  ]
+}
