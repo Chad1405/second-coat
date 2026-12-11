@@ -115,9 +115,9 @@ body {
 h1, h2, h3 { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 p { max-width: var(--measure); text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-/* field edges: in a layer and zero-specificity, so any class or utility overrides it; the fallback covers a project without the token */
+/* field edges: in a layer and zero-specificity, so any class or utility overrides it; without --color-outline it falls back to the text colour rather than no edge */
 @layer base {
-  :where(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=image], [type=file], [type=color]), select, textarea) { border: 1px solid var(--color-outline, #767676); }
+  :where(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=image], [type=file], [type=color]), select, textarea) { border: 1px solid var(--color-outline, currentColor); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
