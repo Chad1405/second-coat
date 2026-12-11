@@ -29,8 +29,8 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
   --p-ink-500: oklch(56% 0.020 80);
   --p-ink-700: oklch(36% 0.020 80);
   --p-ink-900: oklch(19% 0.015 80);
-  --p-signal-500: oklch(62% 0.17 150);
-  --p-signal-700: oklch(45% 0.14 150);
+  --p-signal-500: oklch(62% 0.17 265);
+  --p-signal-700: oklch(45% 0.14 265);
 
   /* type: see typography.md */
   --p-font-display: "<display face>", serif;
@@ -49,7 +49,8 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
   --color-surface: var(--p-ink-100);
   --color-text: var(--p-ink-900);
   --color-text-muted: var(--p-ink-700);
-  --color-border: var(--p-ink-300);
+  --color-border: var(--p-ink-300);      /* dividers and card edges: decorative, under 3:1 is fine */
+  --color-outline: var(--p-ink-500);     /* the edge of a field, switch or checkbox: 3:1 or more against what's behind it */
   --color-action: var(--p-signal-700);
   --color-action-ink: var(--p-ink-50);
   --color-focus: var(--p-signal-500);
@@ -94,6 +95,9 @@ Replace the values; keep the shape. Every value here is a placeholder to be deri
     --color-text: oklch(92% 0.008 80);
     --color-text-muted: var(--p-ink-300);
     --color-border: oklch(34% 0.02 80);
+    --color-outline: oklch(56% 0.02 80);
+    --color-action: oklch(68% 0.15 265); --color-action-ink: var(--p-ink-900);
+    --color-focus: oklch(68% 0.15 265);
     --color-danger: oklch(72% 0.15 25); --color-danger-ink: var(--p-ink-900);
     --color-success: oklch(72% 0.14 165); --color-success-ink: var(--p-ink-900);
   }
@@ -111,6 +115,10 @@ body {
 h1, h2, h3 { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 p { max-width: var(--measure); text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* field edges: in a layer and zero-specificity, so any class or utility overrides it; the fallback covers a project without the token */
+@layer base {
+  :where(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=image], [type=file], [type=color]), select, textarea) { border: 1px solid var(--color-outline, #767676); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

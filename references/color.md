@@ -83,7 +83,7 @@ In this repo's evals, five of six free-choice builds landed on a light page with
 ## 5. Contrast and accessibility [std]
 
 - Body text: 4.5:1 minimum against its background.
-- Large text (24px+, or 18.66px+ bold), icons, focus rings, input borders: 3:1 minimum.
+- Large text (24px+, or 18.66px+ bold), icons, focus rings, input borders: 3:1 minimum. Field, switch and checkbox edges take `--color-outline`, not `--color-border`, which is for decorative dividers and can sit under 3:1.
 - Every accent that carries text needs a paired ink token (`--color-accent-ink`) that passes.
 - A product with errors, a paywall or confirmations gets status tokens (`--color-danger`, `--color-success`), each with an ink partner that passes 4.5:1. Keep them apart from the brand accent, so an error never looks like the main button.
 - Never encode meaning in hue alone (errors also get an icon or text; links also get an underline or weight).

@@ -79,7 +79,7 @@ Severities: **Bug** (broken for someone: contrast, focus, overflow, broken link)
 
 ## 3. Inspire
 
-After a short audit summary (score, verdict, top five findings), offer **three directions that differ from each other and from the current site**, each as a Direction card (see `../fresh-coat/SKILL.md` §2): dials, colour, type, surface, signature, and one line on what it changes about how the site feels. Show them, don't only describe them: render the options board from `../fresh-coat/SKILL.md` §1b, with each direction as a mini hero in its real palette and fonts, plus palettes and font pairings the user can mix. Base them on the site's real content and audience; at least one should keep the brand colour if there is one. Ask which to take forward (into refresh or redesign).
+After a short audit summary (score, verdict, top five findings), offer **three directions that differ from each other and from the current site**, each as a Direction card (see `../fresh-coat/SKILL.md` §2): layout, colour, type, surface, motion, signature, and one line on what it changes about how the site feels. Show them, don't only describe them: render the options board from `../fresh-coat/SKILL.md` §1b, with each direction as a mini hero in its real palette and fonts, plus palettes and font pairings the user can mix. Base them on the site's real content and audience; at least one should keep the brand colour if there is one. Ask which to take forward (into refresh or redesign).
 
 ## 4. Refresh or redesign
 
@@ -122,4 +122,4 @@ Yours   2 claims kept as found ("50,000+ teams", the Acme quote): please verify
 Next    <the one thing that would most improve it, often real photos or screenshots>
 ```
 
-After a refresh or redesign, if the project has a `DESIGN.md`, update it to match what changed, as fresh-coat §6 writes it, and keep its Brand section.
+After a refresh, if the project has a `DESIGN.md`, update it to match what changed, as fresh-coat §6 writes it, and keep its Brand section. After a redesign, write `DESIGN.md` as fresh-coat §6 does, or update the one that's there, keeping its Brand section, so a logo, deck or video made later starts from the new look.
