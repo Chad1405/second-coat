@@ -1,6 +1,6 @@
 ---
 name: primer
-description: Design a logo, wordmark, symbol or app icon from scratch as clean SVG, then export the favicon, app icons and link-preview image. Use whenever someone asks for a logo, brand mark, wordmark, monogram, app icon or favicon, or says their product needs a brand or identity, including inside a bigger website or app request when no logo exists yet. For building the website itself use fresh-coat; for reviewing an existing site use second-coat.
+description: Design a logo, wordmark, symbol or app icon from scratch as clean SVG, then export the favicon, app icons and link-preview image. Use whenever someone asks for a logo, brand mark, wordmark, monogram, app icon or favicon, or says their product needs a brand or identity, including inside a bigger website or app request when no logo exists yet. For a whole brand (logo, mascot, palette, type and mockups together) use brand-board; for building the website itself use fresh-coat; for reviewing an existing site use second-coat.
 argument-hint: "<the name, and what it does>"
 ---
 
@@ -21,7 +21,7 @@ Shared references live in `../../references/`: `logo.md` for logo practice, plus
 ## Flow
 
 ### 0. Read first
-Look for what already exists: `DESIGN.md`, brand colours and fonts, any old logo, the product itself. Anything the user owns is kept unless they say otherwise. If a logo exists and they want it changed, ask what must survive (colour, a shape, the letterforms people know).
+Look for what already exists: `DESIGN.md`, brand colours and fonts, any old logo, the product itself. Anything the user owns is kept unless they say otherwise. If `DESIGN.md` has a `Chosen:` line from a brand board, the mark is already chosen: don't ask or draw variations again, and go to step 5 for any file `brand/` is missing. If a logo exists and they want it changed, ask what must survive (colour, a shape, the letterforms people know).
 
 Then look at three to five marks from the category: the sites `DESIGN.md` names as references, the ones the user names, or the leaders. Note what they all share (an initial in a shape, one colour, one type style, the same symbol) so this mark doesn't blend in with them.
 
