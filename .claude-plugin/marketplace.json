@@ -3,13 +3,13 @@
   "name": "second-coat",
   "owner": { "name": "Chad1405" },
   "metadata": {
-    "description": "Website and logo design skills that remove the tells of AI-generated design."
+    "description": "Brand, website and logo design skills that remove the tells of AI-generated design."
   },
   "plugins": [
     {
       "name": "second-coat",
-      "description": "fresh-coat builds a site from scratch; second-coat audits or redesigns an existing one; primer designs the logo, favicon and app icons.",
-      "version": "0.6.2",
+      "description": "brand-board designs a whole brand on one board; fresh-coat builds a site from scratch; second-coat audits or redesigns an existing one; primer designs the logo, favicon and app icons.",
+      "version": "0.7.0",
       "source": "./",
       "category": "design",
       "tags": ["design", "frontend", "ui", "ux", "web", "logo", "branding"]

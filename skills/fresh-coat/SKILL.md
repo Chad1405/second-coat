@@ -44,6 +44,8 @@ Skip a question only if the prompt already answers it. In an interactive session
 
 ### 1b. Let them choose the look
 
+If `DESIGN.md` has a `Chosen:` line from a brand board, its palette, fonts, character and voice are pinned choices: use them and the files in `brand/`, ask only about layout and how much moves, and skip the rest of this step.
+
 Users judge a look by seeing it, not by naming adjectives. Before the Direction step, in an interactive session:
 
 1. **Look at the category.** Ask which sites they want to sit alongside, or pick three to five leaders, and screenshot their first screens. Note what visitors will expect: light or dark, type style, how much moves, how the product is shown. Sum it up in two halves: **keep**, what visitors expect and this page will honour, and **avoid**, what they all share (an accent hue, a type class, a hero pattern, a kind of picture) that would make this one blend in.
@@ -149,5 +151,5 @@ Load `tokens.md`. Then:
 - **Assumed features:** every product feature on the page that the brief didn't state, for the owner to confirm or remove.
 - **Add before launch:** everything left off the page for lack of real material, and where it would go.
 - **Next best material:** the one real thing that would most improve the page.
-- No logo yet? One line: *Want a logo, favicon and link-preview image? Run primer.*
+- No logo yet? One line: *Want a logo, favicon and link-preview image? Run primer. Want the whole brand designed together? Run brand-board.*
 - One line: *Want an audit later? Run second-coat on it.*

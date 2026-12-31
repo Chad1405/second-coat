@@ -1,12 +1,13 @@
 # Second Coat
 
-Three skills for building websites and brands with AI that don't look built by AI.
+Four skills for building websites and brands with AI that don't look built by AI.
 
 | Skill | Use it when | Command |
 |---|---|---|
 | **fresh-coat** | You're building a new site or page from scratch | `/fresh-coat a site for my bakery in Leeds` |
 | **second-coat** | You have a site and want an audit, inspiration, a refresh or a redesign | `/second-coat audit ./src` |
-| **primer** | You need a logo, app icon or favicon | `/primer a logo for Harlow & Reid, an employment law firm` |
+| **brand-board** | You want the whole brand designed together: lettering, mascot, palette, type, pattern and mockups on one board | `/brand-board an overnight ferry called Night Ferry` |
+| **primer** | You need only a logo, app icon or favicon | `/primer a logo for Harlow & Reid, an employment law firm` |
 
 `second-coat` modes: `audit` (report only, the default), `inspire` (three new directions), `refresh` (keep the layout, replace the look), `redesign` (keep the content, rethink the page).
 
@@ -26,6 +27,10 @@ Swapping one list of defaults for another just produces the next wave. These ski
 skills/
   fresh-coat/SKILL.md      build from scratch: ask → direction → story → build → check → DESIGN.md
   second-coat/SKILL.md     audit / inspire / refresh / redesign an existing site
+  brand-board/SKILL.md     brand: three ideas → draw → mockups → three boards → choose → DESIGN.md and brand/
+  brand-board/lettering.py custom lettering, reshaped from a real font's outlines
+  brand-board/mockups.py   the real artwork on a bag, tins, enamelware or cards, with Blender
+  brand-board/board.mjs    builds the board from one token file, so no swatch is mislabelled
   primer/SKILL.md          logo: ask → options → three variations → test at 16px → files
   primer/outline.py        turns a wordmark into vector outlines from a font file
   primer/export.mjs        exports favicon, app icons and the link-preview image
